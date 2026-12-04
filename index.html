@@ -230,6 +230,27 @@
   </div>
 </section>
 
+<!-- Tick -->
+<section id="tick" style="padding-bottom:40px">
+  <div class="wrap tick">
+    <div class="tick-copy">
+      <p class="eyebrow">One tap</p>
+      <h2>Tick it off.<br><em>Feel it land.</em></h2>
+      <p class="lede">A tap fills the circle, a soft haptic answers, and the habit steps aside. Finish the day and Mono marks it: every habit, done.</p>
+      <ul class="tick-points">
+        <li><b>Instant</b> No confirm, no menus. Tap the circle.</li>
+        <li><b>Calm</b> Done habits slide below what is left.</li>
+        <li><b>Earned</b> A perfect day adds to your streak and your coins.</li>
+      </ul>
+    </div>
+    <div class="tick-phone">
+      <div class="phone"><div class="island"></div><div class="screen">
+        <video src="img/tick.mp4" poster="img/tick-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ticking off two habits in Mono and reaching a perfect day."></video>
+      </div></div>
+    </div>
+  </div>
+</section>
+
 <!-- Gallery -->
 <section style="padding-top:40px">
   <div class="wrap center">
@@ -414,6 +435,9 @@
   }, { rootMargin: '600px 0px' });
   warm.observe(home);
 })();
+// Tick video: respect reduced motion
+(() => { const v = document.querySelector('#tick video'); if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; } })();
 </script>
 </body>
 </html>
