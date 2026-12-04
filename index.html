@@ -187,6 +187,12 @@
 
     <div class="studio">
       <div class="controls">
+        <h3>Home Screen look</h3>
+        <div class="chips" id="looks">
+          <button class="chip" data-look="default" aria-pressed="true">Default</button>
+          <button class="chip" data-look="clear" aria-pressed="false"><i class="glass"></i>Clear</button>
+        </div>
+        <div class="tweaks">
         <h3>Wallpaper</h3>
         <div class="chips" id="wallpapers">
           <button class="chip" data-wp="dusk" aria-pressed="true"><i class="wp-dusk"></i>Dusk</button>
@@ -212,7 +218,8 @@
           <button class="chip" data-l="mix" aria-pressed="true">Medium + small</button>
           <button class="chip" data-l="large" aria-pressed="false">Large</button>
         </div>
-        <p class="caption">Black and white are free. Every other colour, and the large widget with four habits, come with Mono Pro.</p>
+        </div>
+        <p class="caption" id="studioCaption">Black and white are free. Every other colour, and the large widget with four habits, come with Mono Pro.</p>
       </div>
 
       <div class="phone-col">
@@ -224,6 +231,7 @@
             <div class="dots" aria-hidden="true"><i></i><i></i></div>
             <div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </div>
+          <img class="clear-shot" src="img/clear-home.jpg" alt="An iPhone Home Screen in Clear mode: the large Mono widget and every app icon drawn as glass." loading="lazy">
         </div></div>
       </div>
     </div>
@@ -410,7 +418,7 @@
 
   // Widget studio.
   const home = document.getElementById('home'), grid = document.getElementById('homeGrid');
-  const state = { wp: 'dusk', c: 'white', l: 'mix' };
+  const state = { wp: 'dusk', c: 'white', l: 'mix', look: 'default' };
   try { Object.assign(state, JSON.parse(localStorage.getItem('mono-studio') || '{}')); } catch {}
   const app = label => label
     ? `<div class="app"><img src="img/icon.png" alt=""><span>${label}</span></div>`
@@ -421,11 +429,17 @@
     grid.innerHTML = state.l === 'large'
       ? w('large', 'Large Mono widget with four habits') + app('') + app('Mono') + app('') + app('')
       : w('medium', 'Medium Mono widget with two habits') + w('small', 'Small Mono widget with one habit') + app('') + app('Mono') + app('') + app('') + app('') + app('') + app('') + app('');
-    for (const [id, key] of [['wallpapers', 'wp'], ['colours', 'c'], ['layouts', 'l']])
-      document.querySelectorAll(`#${id} .chip`).forEach(b => b.setAttribute('aria-pressed', b.dataset[key === 'wp' ? 'wp' : key] === state[key]));
+    for (const [id, key] of [['wallpapers', 'wp'], ['colours', 'c'], ['layouts', 'l'], ['looks', 'look']])
+      document.querySelectorAll(`#${id} .chip`).forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === state[key]));
+    const clear = state.look === 'clear';
+    document.querySelector('.studio').classList.toggle('is-clear', clear);
+    document.querySelector('.tweaks').inert = clear;
+    document.getElementById('studioCaption').textContent = clear
+      ? 'In Clear mode iOS turns widgets and icons into glass. Mono redraws its grid in white so it stays crisp on any wallpaper.'
+      : 'Black and white are free. Every other colour, and the large widget with four habits, come with Mono Pro.';
     try { localStorage.setItem('mono-studio', JSON.stringify(state)); } catch {}
   }
-  for (const [id, key] of [['wallpapers', 'wp'], ['colours', 'c'], ['layouts', 'l']])
+  for (const [id, key] of [['wallpapers', 'wp'], ['colours', 'c'], ['layouts', 'l'], ['looks', 'look']])
     document.getElementById(id).addEventListener('click', e => {
       const b = e.target.closest('.chip'); if (!b) return;
       state[key] = b.dataset[key]; render();
