@@ -3,26 +3,417 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
 <title>Mono Habit Tracker</title>
-<meta name="description" content="Mono is a monochrome habit tracker for iPhone, with widgets for your Home Screen and Lock Screen.">
+<meta name="description" content="Mono is a monochrome habit tracker for iPhone. Tick a day, watch the grid fill in. Widgets for your Home Screen, lives that protect your streaks, and no tracking.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Mono: habits, in black and white">
+<meta property="og:description" content="A calm habit tracker for iPhone, with widgets that do the work.">
+<meta property="og:image" content="https://raadheyyy.github.io/mono-app/img/icon.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="./"><img src="img/icon.png" alt="">Mono</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#walkthrough">How it works</a>
+      <a href="#widgets">Widgets</a>
+      <a href="#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a class="pill" href="#get">Get Mono</a>
+  </div>
+</header>
+
 <main>
-<header><a class="brand" href="./"><span class="mark" aria-hidden="true"><i style="opacity:.2"></i><i style="opacity:.45"></i><i style="opacity:.7"></i><i></i><i style="opacity:.2"></i><i style="opacity:.45"></i><i style="opacity:.7"></i><i></i><i style="opacity:.2"></i><i style="opacity:.45"></i><i style="opacity:.7"></i><i></i><i style="opacity:.2"></i><i style="opacity:.45"></i><i style="opacity:.7"></i><i style="opacity:.2"></i></span> Mono</a></header>
-<h1>Habits, in black and white.</h1>
-<p class="lede">A calm habit tracker for iPhone. Tick a day, watch the grid fill in.</p>
-<div class="card">
-<p><strong>Widgets that do the work.</strong> Check off habits from your Home Screen or Lock Screen without opening the app.</p>
+
+<!-- Hero -->
+<section class="hero">
+  <canvas class="hero-grid" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Habit tracker for iPhone</p>
+      <h1>Habits,<br><span class="soft">in black</span><br>and white.</h1>
+      <p class="lead">Tick a day. Watch the grid fill in. Mono is a calm habit tracker with widgets that do the work, lives that protect your streaks, and nothing to distract you.</p>
+      <div class="cta">
+        <a class="pill" href="#get">Join the beta</a>
+        <a class="pill ghost" href="#walkthrough">See how it works</a>
+      </div>
+      <p class="note">Coming soon to the App Store · iOS 17 or later</p>
+    </div>
+    <div class="hero-visual">
+      <div class="phone"><div class="island"></div><div class="screen"><img src="img/home.jpg" alt="Mono's Today screen: three habits with a year of check-ins drawn as grids."></div></div>
+      <img class="float a" src="img/widgets/small-lime.png" alt="A small Mono widget in lime showing a 24-day reading streak.">
+      <img class="float b" src="img/widgets/medium-white.png" alt="A medium Mono widget in white with two habits.">
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>One square per day</span><span>Widgets that tick</span><span>Lives, not guilt</span><span>Hardcore if you dare</span><span>Twenty-four colours</span><span>No tracking</span><span>No accounts</span>
+    <span>One square per day</span><span>Widgets that tick</span><span>Lives, not guilt</span><span>Hardcore if you dare</span><span>Twenty-four colours</span><span>No tracking</span><span>No accounts</span>
+  </div>
 </div>
-<div class="card">
-<p><strong>Lives, not guilt.</strong> Perfect days earn coins. Coins buy lives, and a life keeps a streak going when you miss a day.</p>
-</div>
-<div class="card">
-<p><strong>Private by design.</strong> No accounts, no servers, no tracking. Your habits live on your iPhone and in your own iCloud.</p>
-</div>
-<nav class="links"><a href="./">Mono</a><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a></nav>
+
+<!-- Features -->
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2>Everything you need.<br><em>Nothing you don't.</em></h2>
+    <p class="lead">No charts to study, no feeds to scroll. Mono shows you one thing: whether you showed up.</p>
+
+    <div class="features">
+      <article class="feature wide">
+        <div class="art"><div class="mini-grid" id="miniGrid" aria-hidden="true"></div></div>
+        <h3>A grid that remembers</h3>
+        <p>Every habit gets a year of squares that grow brighter as you go. Gaps are honest, streaks are earned.</p>
+      </article>
+      <article class="feature wide">
+        <div class="art" style="display:flex;justify-content:center;align-items:center;gap:18px">
+          <img src="img/widgets/small-pink.png" alt="" style="width:120px;border-radius:22px;transform:rotate(-5deg)">
+          <img src="img/widgets/small-black.png" alt="" style="width:120px;border-radius:22px;transform:rotate(4deg);box-shadow:0 0 0 1px #222">
+        </div>
+        <h3>Tick it from the Home Screen</h3>
+        <p>Small, medium and large widgets, plus the Lock Screen. Check off a habit without opening the app.</p>
+      </article>
+      <article class="feature">
+        <div class="art" aria-hidden="true">
+          <svg class="heart" viewBox="0 0 24 22"><path fill="#fff" d="M12 21.4 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.5z"/></svg>
+        </div>
+        <h3>Lives, not guilt</h3>
+        <p>Perfect days earn coins. Coins buy lives. Miss a day and a life keeps the streak going.</p>
+      </article>
+      <article class="feature">
+        <div class="art" aria-hidden="true"><div class="toggle"></div></div>
+        <h3>Hardcore mode</h3>
+        <p>No lives, no grace. Miss a day and the streak resets at midnight. For the brave.</p>
+      </article>
+      <article class="feature">
+        <div class="art" aria-hidden="true">
+          <div class="swatches">
+            <i style="background:#0038FF"></i><i style="background:#D4FF00"></i><i style="background:#FF1F8F"></i><i style="background:#1F4D35"></i><i style="background:#F3B4C2"></i><i style="background:#6A00FF"></i><i style="background:#E8461E"></i><i style="background:#00E1FF"></i><i style="background:#F2E27D"></i><i style="background:#fff"></i>
+          </div>
+        </div>
+        <h3>Black, white, or any colour</h3>
+        <p>Twenty-four colours or any shade from the wheel. The app, widgets and icon all match.</p>
+      </article>
+      <article class="feature wide">
+        <div class="art" aria-hidden="true">
+          <svg width="64" height="76" viewBox="0 0 64 76" fill="none"><rect x="4" y="32" width="56" height="42" rx="12" fill="#fff"/><path d="M16 34V22a16 16 0 0 1 32 0v12" stroke="#fff" stroke-width="7"/><rect x="29" y="46" width="6" height="14" rx="3" fill="#000"/></svg>
+        </div>
+        <h3>Private by design</h3>
+        <p>No accounts, no servers, no analytics. Your habits live on your iPhone and in your own iCloud. <a href="privacy.html">Read the privacy policy</a>.</p>
+      </article>
+      <article class="feature wide">
+        <div class="art" aria-hidden="true" style="font-size:64px;font-weight:700;letter-spacing:-3px">3 AM</div>
+        <h3>A day that ends when you do</h3>
+        <p>Yesterday stays open until 3 AM, so a late night never costs you a streak. Changing the clock won't reopen old days.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Walkthrough -->
+<section id="walkthrough" style="padding-bottom:40px">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Five seconds a day.</h2>
+    <p class="lead">Here's the whole app, start to finish.</p>
+
+    <div class="walk">
+      <ol class="steps">
+        <li class="step on" data-shot="0">
+          <span class="n">01</span>
+          <h3>Start with a habit</h3>
+          <p>Name it, pick a glyph, choose the days that count. Read 20 pages. Run on Mondays, Wednesdays and Fridays. Drink eight glasses.</p>
+          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/home.jpg" alt="Today screen with three habits." loading="lazy"></div></div></div>
+        </li>
+        <li class="step" data-shot="1">
+          <span class="n">02</span>
+          <h3>Tick it off</h3>
+          <p>Tap the circle when it's done. Goals with a count fill up one tap at a time. Or skip the app and tick it from a widget.</p>
+          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/tour1.jpg" alt="The tour pointing at the check-in circle." loading="lazy"></div></div></div>
+        </li>
+        <li class="step" data-shot="2">
+          <span class="n">03</span>
+          <h3>Watch the grid fill in</h3>
+          <p>One square per day, brighter as you go. A glance tells you how the year is going.</p>
+          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/tour2.jpg" alt="The tour highlighting a habit's grid." loading="lazy"></div></div></div>
+        </li>
+        <li class="step" data-shot="3">
+          <span class="n">04</span>
+          <h3>Life happens. Lives help.</h3>
+          <p>Miss a day and a life is used for you, so the streak survives. Earn more with coins from perfect days.</p>
+          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/tour3.jpg" alt="The tour explaining lives." loading="lazy"></div></div></div>
+        </li>
+        <li class="step" data-shot="4">
+          <span class="n">05</span>
+          <h3>Every day, on record</h3>
+          <p>Open a habit to see its streak, its best, and a calendar of every day you showed up.</p>
+          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/detail.jpg" alt="A habit's calendar and stats." loading="lazy"></div></div></div>
+        </li>
+        <li class="step" data-shot="5">
+          <span class="n">06</span>
+          <h3>Your perfect streak</h3>
+          <p>Days where every habit was done add up on your profile. Share it when you're proud of it.</p>
+          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/profile.jpg" alt="Profile with a 10-day perfect streak." loading="lazy"></div></div></div>
+        </li>
+      </ol>
+      <div class="walk-phone" aria-hidden="true">
+        <div class="phone"><div class="island"></div><div class="screen">
+          <img class="on" src="img/home.jpg" alt="">
+          <img src="img/tour1.jpg" alt="">
+          <img src="img/tour2.jpg" alt="">
+          <img src="img/tour3.jpg" alt="">
+          <img src="img/detail.jpg" alt="">
+          <img src="img/profile.jpg" alt="">
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Widget studio -->
+<section id="widgets">
+  <div class="wrap">
+    <p class="eyebrow">Widgets</p>
+    <h2>Your Home Screen,<br><em>your colours.</em></h2>
+    <p class="lead">Try it. Pick a wallpaper and a colour to see how Mono sits on your Home Screen.</p>
+
+    <div class="studio">
+      <div class="controls">
+        <h3>Wallpaper</h3>
+        <div class="chips" id="wallpapers">
+          <button class="chip" data-wp="dusk" aria-pressed="true"><i class="wp-dusk"></i>Dusk</button>
+          <button class="chip" data-wp="ocean" aria-pressed="false"><i class="wp-ocean"></i>Ocean</button>
+          <button class="chip" data-wp="sand" aria-pressed="false"><i class="wp-sand"></i>Sand</button>
+          <button class="chip" data-wp="forest" aria-pressed="false"><i class="wp-forest"></i>Forest</button>
+          <button class="chip" data-wp="blush" aria-pressed="false"><i class="wp-blush"></i>Blush</button>
+          <button class="chip" data-wp="graphite" aria-pressed="false"><i class="wp-graphite"></i>Graphite</button>
+        </div>
+        <h3>Widget colour</h3>
+        <div class="chips" id="colours">
+          <button class="chip dot" data-c="black" aria-pressed="false" aria-label="Black"><i style="background:#000"></i></button>
+          <button class="chip dot" data-c="white" aria-pressed="true" aria-label="White"><i style="background:#fff"></i></button>
+          <button class="chip dot" data-c="blue" aria-pressed="false" aria-label="Blue"><i style="background:#0038FF"></i></button>
+          <button class="chip dot" data-c="lime" aria-pressed="false" aria-label="Lime"><i style="background:#D4FF00"></i></button>
+          <button class="chip dot" data-c="pink" aria-pressed="false" aria-label="Pink"><i style="background:#FF1F8F"></i></button>
+          <button class="chip dot" data-c="green" aria-pressed="false" aria-label="Green"><i style="background:#1F4D35"></i></button>
+          <button class="chip dot" data-c="rose" aria-pressed="false" aria-label="Rose"><i style="background:#F3B4C2"></i></button>
+          <button class="chip dot" data-c="violet" aria-pressed="false" aria-label="Violet"><i style="background:#6A00FF"></i></button>
+        </div>
+        <h3>Layout</h3>
+        <div class="chips" id="layouts">
+          <button class="chip" data-l="mix" aria-pressed="true">Medium + small</button>
+          <button class="chip" data-l="large" aria-pressed="false">Large</button>
+        </div>
+        <p class="caption">Black and white are free. Every other colour, and the large widget with four habits, come with Mono Pro.</p>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone"><div class="island"></div><div class="screen">
+          <div class="home wp-dusk" id="home">
+            <span class="time">9:41</span>
+            <span class="bars" aria-hidden="true"><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:22px;height:11px;border-radius:3px;margin-left:4px"></i></span>
+            <div class="home-grid" id="homeGrid"></div>
+            <div class="dots" aria-hidden="true"><i></i><i></i></div>
+            <div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section style="padding-top:40px">
+  <div class="wrap center">
+    <p class="eyebrow">A closer look</p>
+    <h2>Quiet by default.</h2>
+  </div>
+  <div class="gallery" tabindex="0" aria-label="App screenshots">
+    <figure><div class="phone"><div class="island"></div><div class="screen"><img src="img/progress.jpg" alt="Today with one of three habits done." loading="lazy"></div></div><figcaption>Done habits step aside</figcaption></figure>
+    <figure><div class="phone"><div class="island"></div><div class="screen"><img src="img/widgets.jpg" alt="Widget previews inside the app." loading="lazy"></div></div><figcaption>Preview every widget</figcaption></figure>
+    <figure><div class="phone"><div class="island"></div><div class="screen"><img src="img/coins.jpg" alt="Coins: earn, spend and stay safe." loading="lazy"></div></div><figcaption>Coins buy lives</figcaption></figure>
+    <figure><div class="phone"><div class="island"></div><div class="screen"><img src="img/detail.jpg" alt="A month of runs on the calendar." loading="lazy"></div></div><figcaption>A calendar per habit</figcaption></figure>
+    <figure><div class="phone"><div class="island"></div><div class="screen"><img src="img/pro-habits.jpg" alt="The Mono Pro screen." loading="lazy"></div></div><figcaption>Mono Pro, when you want more</figcaption></figure>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Free to start.<br><em>Pro when you're hooked.</em></h2>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <div class="muted">Forever. No ads.</div>
+        <ul>
+          <li>Up to three habits</li>
+          <li>Small and medium widgets, and the Lock Screen</li>
+          <li>Lives, coins and Hardcore mode</li>
+          <li>Black or white theme</li>
+          <li>iCloud and file backups</li>
+        </ul>
+      </div>
+      <div class="plan pro">
+        <h3>Mono Pro</h3>
+        <div class="tiers">
+          <div class="tier"><small>Monthly</small><b>$2.99</b><small>a month</small></div>
+          <div class="tier best"><span class="tag">7 DAYS FREE</span><small>Yearly</small><b>$14.99</b><small>$1.25 a month</small></div>
+          <div class="tier"><span class="tag">LAUNCH PRICE</span><small>Lifetime</small><b>$29.99</b><small><s>$34.99</s> once</small></div>
+        </div>
+        <ul>
+          <li>Unlimited habits</li>
+          <li>The large widget, with four habits</li>
+          <li>Twenty-four colours and the colour wheel</li>
+          <li>An app icon that matches your colour</li>
+          <li>Reminders on repeat, every hour or every few days</li>
+        </ul>
+        <p class="muted" style="margin:24px 0 0;font-size:13px">US prices. Local prices are set by the App Store. Lifetime includes Family Sharing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="callout">
+      <div>
+        <p class="eyebrow">Privacy</p>
+        <h2>We don't want your data.</h2>
+        <p class="lead">No accounts, no analytics, no ads, no servers. Mono can't see your habits, and neither can anyone else.</p>
+      </div>
+      <a class="pill ghost" href="privacy.html">Privacy policy</a>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section id="get" class="final">
+  <div class="wrap">
+    <img class="icon" src="img/icon.png" alt="The Mono app icon: a five by five grid of squares, brightening from left to right.">
+    <h2>Start today.</h2>
+    <p class="lead">Mono is in beta on TestFlight. Ask for an invite and tell me what you think.</p>
+    <div class="cta">
+      <a class="pill" href="mailto:radheykhandelwal2000@gmail.com?subject=Mono%20beta%20invite">Request a beta invite</a>
+      <a class="pill ghost" href="support.html">Questions? Support</a>
+    </div>
+    <p class="note">Coming soon to the App Store.</p>
+  </div>
+</section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./" style="color:var(--fg)"><img src="img/icon.png" alt="">Mono</a>
+    <span>Made for iPhone. © 2026</span>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero: a contribution grid that slowly lights up behind the headline.
+  const canvas = document.querySelector('.hero-grid');
+  const ctx = canvas.getContext('2d');
+  let cells = [], cols = 0, rows = 0, size = 18, gap = 5;
+  function layout() {
+    const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = r.width * dpr; canvas.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(r.width / (size + gap)); rows = Math.ceil(r.height / (size + gap));
+    cells = Array.from({ length: cols * rows }, (_, i) => {
+      const x = i % cols;
+      const target = Math.random() < 0.18 ? 0.04 : 0.1 + 0.9 * Math.pow(x / cols, 1.6) * (0.6 + Math.random() * 0.4);
+      return { v: reduce ? target : 0.03, target, delay: x * 40 + Math.random() * 1200 };
+    });
+  }
+  function draw(t) {
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < cells.length; i++) {
+      const c = cells[i];
+      if (t > c.delay && c.v < c.target) c.v = Math.min(c.target, c.v + 0.02);
+      ctx.fillStyle = `rgba(255,255,255,${c.v})`;
+      const x = (i % cols) * (size + gap), y = Math.floor(i / cols) * (size + gap);
+      ctx.beginPath(); ctx.roundRect(x, y, size, size, 5); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  layout(); requestAnimationFrame(draw);
+  addEventListener('resize', () => { layout(); if (reduce) draw(0); });
+
+  // Feature card: a habit grid ticking itself in.
+  const mini = document.getElementById('miniGrid');
+  const minis = Array.from({ length: 14 * 7 }, (_, i) => {
+    const el = document.createElement('i'); mini.appendChild(el);
+    return { el, level: Math.random() < 0.15 ? 0.1 : 0.25 + 0.75 * ((i % 14) / 13), delay: (i % 14) * 70 + Math.random() * 300 };
+  });
+  const fill = () => minis.forEach(m => reduce ? m.el.style.opacity = m.level : setTimeout(() => m.el.style.opacity = m.level, m.delay));
+  const miniSpy = new IntersectionObserver(([e]) => { if (e.isIntersecting) { fill(); miniSpy.disconnect(); } }, { threshold: 0.4 });
+  miniSpy.observe(mini);
+
+  // Walkthrough: the phone shows whichever step is in the middle of the screen.
+  const steps = [...document.querySelectorAll('.step')];
+  const shots = [...document.querySelectorAll('.walk-phone .screen img')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const n = +e.target.dataset.shot;
+      steps.forEach(s => s.classList.toggle('on', s === e.target));
+      shots.forEach((img, i) => img.classList.toggle('on', i === n));
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach(s => spy.observe(s));
+
+  // Widget studio.
+  const home = document.getElementById('home'), grid = document.getElementById('homeGrid');
+  const state = { wp: 'dusk', c: 'white', l: 'mix' };
+  try { Object.assign(state, JSON.parse(localStorage.getItem('mono-studio') || '{}')); } catch {}
+  const app = label => label
+    ? `<div class="app"><img src="img/icon.png" alt=""><span>${label}</span></div>`
+    : `<div class="app"><i></i><span>&nbsp;</span></div>`;
+  function render() {
+    home.className = 'home wp-' + state.wp;
+    const w = (size, alt) => `<div class="w-${size}"><img class="widget" src="img/widgets/${size}-${state.c}.png" alt="${alt}"></div>`;
+    grid.innerHTML = state.l === 'large'
+      ? w('large', 'Large Mono widget with four habits') + app('') + app('Mono') + app('') + app('')
+      : w('medium', 'Medium Mono widget with two habits') + w('small', 'Small Mono widget with one habit') + app('') + app('Mono') + app('') + app('') + app('') + app('') + app('') + app('');
+    for (const [id, key] of [['wallpapers', 'wp'], ['colours', 'c'], ['layouts', 'l']])
+      document.querySelectorAll(`#${id} .chip`).forEach(b => b.setAttribute('aria-pressed', b.dataset[key === 'wp' ? 'wp' : key] === state[key]));
+    try { localStorage.setItem('mono-studio', JSON.stringify(state)); } catch {}
+  }
+  for (const [id, key] of [['wallpapers', 'wp'], ['colours', 'c'], ['layouts', 'l']])
+    document.getElementById(id).addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (!b) return;
+      state[key] = b.dataset[key]; render();
+    });
+  render();
+  // Once the studio is near, warm the cache so switching colours is instant.
+  const warm = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    ['small', 'medium', 'large'].forEach(s => ['black','white','blue','lime','pink','green','rose','violet'].forEach(c => { new Image().src = `img/widgets/${s}-${c}.png`; }));
+    warm.disconnect();
+  }, { rootMargin: '600px 0px' });
+  warm.observe(home);
+})();
+</script>
 </body>
 </html>
