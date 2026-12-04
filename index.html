@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://raadheyyy.github.io/mono-app/img/icon.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -47,8 +47,8 @@
     </div>
     <div class="hero-visual">
       <div class="phone"><div class="island"></div><div class="screen"><img src="img/home.jpg" alt="Mono's Today screen: three habits with a year of check-ins drawn as grids."></div></div>
-      <img class="float a" src="img/widgets/small-lime.png" alt="A small Mono widget in lime showing a 24-day reading streak.">
-      <img class="float b" src="img/widgets/medium-white.png" alt="A medium Mono widget in white with two habits.">
+      <picture><source srcset="img/widgets/small-lime.avif" type="image/avif"><img class="float a" src="img/widgets/small-lime.png" alt="A small Mono widget in lime showing a 24-day reading streak."></picture>
+      <picture><source srcset="img/widgets/medium-white.avif" type="image/avif"><img class="float b" src="img/widgets/medium-white.png" alt="A medium Mono widget in white with two habits."></picture>
     </div>
   </div>
 </section>
@@ -75,8 +75,8 @@
       </article>
       <article class="feature wide">
         <div class="art" style="display:flex;justify-content:center;align-items:center;gap:18px">
-          <img src="img/widgets/small-pink.png" alt="" style="width:120px;border-radius:22px;transform:rotate(-5deg)">
-          <img src="img/widgets/small-black.png" alt="" style="width:120px;border-radius:22px;transform:rotate(4deg);box-shadow:0 0 0 1px #222">
+          <picture><source srcset="img/widgets/small-pink.avif" type="image/avif"><img src="img/widgets/small-pink.png" alt="" style="width:120px;border-radius:22px;transform:rotate(-5deg)"></picture>
+          <picture><source srcset="img/widgets/small-black.avif" type="image/avif"><img src="img/widgets/small-black.png" alt="" style="width:120px;border-radius:22px;transform:rotate(4deg);box-shadow:0 0 0 1px #222"></picture>
         </div>
         <h3>Tick it from the Home Screen</h3>
         <p>Small, medium and large widgets, plus the Lock Screen. Check off a habit without opening the app.</p>
@@ -135,47 +135,41 @@
           <span class="n">01</span>
           <h3>Start with a habit</h3>
           <p>Name it, pick a glyph, choose the days that count. Read 20 pages. Run on Mondays, Wednesdays and Fridays. Drink eight glasses.</p>
-          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/home.jpg" alt="Today screen with three habits." loading="lazy"></div></div></div>
         </li>
         <li class="step" data-shot="1">
           <span class="n">02</span>
           <h3>Tick it off</h3>
           <p>Tap the circle when it's done. Goals with a count fill up one tap at a time. Or skip the app and tick it from a widget.</p>
-          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/tour1.jpg" alt="The tour pointing at the check-in circle." loading="lazy"></div></div></div>
         </li>
         <li class="step" data-shot="2">
           <span class="n">03</span>
           <h3>Watch the grid fill in</h3>
           <p>One square per day, brighter as you go. A glance tells you how the year is going.</p>
-          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/tour2.jpg" alt="The tour highlighting a habit's grid." loading="lazy"></div></div></div>
         </li>
         <li class="step" data-shot="3">
           <span class="n">04</span>
           <h3>Life happens. Lives help.</h3>
           <p>Miss a day and a life is used for you, so the streak survives. Earn more with coins from perfect days.</p>
-          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/tour3.jpg" alt="The tour explaining lives." loading="lazy"></div></div></div>
         </li>
         <li class="step" data-shot="4">
           <span class="n">05</span>
           <h3>Every day, on record</h3>
           <p>Open a habit to see its streak, its best, and a calendar of every day you showed up.</p>
-          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/detail.jpg" alt="A habit's calendar and stats." loading="lazy"></div></div></div>
         </li>
         <li class="step" data-shot="5">
           <span class="n">06</span>
           <h3>Your perfect streak</h3>
           <p>Days where every habit was done add up on your profile. Share it when you're proud of it.</p>
-          <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/profile.jpg" alt="Profile with a 10-day perfect streak." loading="lazy"></div></div></div>
         </li>
       </ol>
       <div class="walk-phone">
         <div class="phone"><div class="island"></div><div class="screen">
           <img class="on" src="img/home.jpg" alt="">
-          <img src="img/tour1.jpg" alt="">
-          <img src="img/tour2.jpg" alt="">
-          <img src="img/tour3.jpg" alt="">
-          <img src="img/detail.jpg" alt="">
-          <img src="img/profile.jpg" alt="">
+          <img src="img/tour1.jpg" alt="" loading="lazy" decoding="async">
+          <img src="img/tour2.jpg" alt="" loading="lazy" decoding="async">
+          <img src="img/tour3.jpg" alt="" loading="lazy" decoding="async">
+          <img src="img/detail.jpg" alt="" loading="lazy" decoding="async">
+          <img src="img/profile.jpg" alt="" loading="lazy" decoding="async">
         </div></div>
       </div>
     </div>
@@ -257,7 +251,7 @@
     </div>
     <div class="tick-phone">
       <div class="phone"><div class="island"></div><div class="screen">
-        <video src="img/tick.mp4" poster="img/tick-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ticking off two habits in Mono and reaching a perfect day."></video>
+        <video data-src="img/tick.mp4" poster="img/tick-poster.jpg" muted loop playsinline preload="none" aria-label="Ticking off two habits in Mono and reaching a perfect day."></video>
       </div></div>
     </div>
   </div>
@@ -382,20 +376,26 @@
       return { v: reduce ? target : 0.03, target, delay: x * 40 + Math.random() * 1200 };
     });
   }
+  let running = false, visible = true;
   function draw(t) {
-    const w = canvas.width, h = canvas.height;
-    ctx.clearRect(0, 0, w, h);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let moving = false;
     for (let i = 0; i < cells.length; i++) {
       const c = cells[i];
-      if (t > c.delay && c.v < c.target) c.v = Math.min(c.target, c.v + 0.02);
+      if (c.v < c.target) { moving = true; if (t > c.delay) c.v = Math.min(c.target, c.v + 0.02); }
       ctx.fillStyle = `rgba(255,255,255,${c.v})`;
       const x = (i % cols) * (size + gap), y = Math.floor(i / cols) * (size + gap);
       ctx.beginPath(); ctx.roundRect(x, y, size, size, 5); ctx.fill();
     }
-    if (!reduce) requestAnimationFrame(draw);
+    // Stop once every square has lit up, or when the hero is off screen.
+    running = moving && visible && !reduce;
+    if (running) requestAnimationFrame(draw);
   }
-  layout(); requestAnimationFrame(draw);
-  addEventListener('resize', () => { layout(); if (reduce) draw(0); });
+  const start = () => { if (!running) { running = true; requestAnimationFrame(draw); } };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) start(); }).observe(canvas);
+  layout(); start();
+  let resizeTimer;
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { layout(); cells.forEach(c => c.v = c.target); draw(0); }, 150); });
 
   // Feature card: a habit grid ticking itself in.
   const mini = document.getElementById('miniGrid');
@@ -460,9 +460,15 @@
   const app = label => label
     ? `<div class="app"><img src="img/icon.png" alt=""><span>${label}</span></div>`
     : `<div class="app"><i></i><span>&nbsp;</span></div>`;
+  // AVIF is a quarter of the size of PNG; fall back where it isn't supported.
+  let ext = 'png';
+  const probe = new Image();
+  probe.onload = () => { ext = 'avif'; render(); };
+  probe.onerror = () => render();
+  probe.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAAB0AAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAIAAAACAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACVtZGF0EgAKCBgANogQEAwgMg8f8D///8WfhwB8+ErK42A=';
   function render() {
     home.className = 'home wp-' + state.wp;
-    const w = (size, alt) => `<div class="w-${size}"><img class="widget" src="img/widgets/${size}-${state.c}.png" alt="${alt}"><span class="wlabel" aria-hidden="true">Mono</span></div>`;
+    const w = (size, alt) => `<div class="w-${size}"><img class="widget" src="img/widgets/${size}-${state.c}.${ext}" alt="${alt}"><span class="wlabel" aria-hidden="true">Mono</span></div>`;
     grid.innerHTML = state.l === 'large'
       ? w('large', 'Large Mono widget with four habits') + app('') + app('Mono') + app('') + app('')
       : w('medium', 'Medium Mono widget with two habits') + w('small', 'Small Mono widget with one habit') + app('') + app('Mono') + app('') + app('') + app('') + app('') + app('') + app('');
@@ -481,18 +487,22 @@
       const b = e.target.closest('.chip'); if (!b) return;
       state[key] = b.dataset[key]; render();
     });
-  render();
   // Once the studio is near, warm the cache so switching colours is instant.
   const warm = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
-    ['small', 'medium', 'large'].forEach(s => ['black','white','blue','lime','pink','green','rose','violet'].forEach(c => { new Image().src = `img/widgets/${s}-${c}.png`; }));
+    ['small', 'medium', 'large'].forEach(s => ['black','white','blue','lime','pink','green','rose','violet'].forEach(c => { new Image().src = `img/widgets/${s}-${c}.${ext}`; }));
     warm.disconnect();
   }, { rootMargin: '600px 0px' });
   warm.observe(home);
 })();
-// Tick video: respect reduced motion
+// Tick video: loads when it's near, plays only while it's on screen.
 (() => { const v = document.querySelector('#tick video'); if (!v) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; } })();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) v.controls = true;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!still) v.play().catch(() => {}); }
+    else if (v.src) v.pause();
+  }, { rootMargin: '200px 0px' }).observe(v); })();
 </script>
 </body>
 </html>
