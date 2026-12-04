@@ -3,28 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <title>Mono Privacy Policy</title>
 <meta name="description" content="Mono's privacy policy: no tracking, no servers, your habits stay with you.">
-<link rel="stylesheet" href="style.css?v=12">
+<script>
+try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
+  if (k) { var r = document.documentElement; r.style.setProperty('--bg', k.bg); r.style.setProperty('--fg', k.fg);
+    if (k.light) r.setAttribute('data-light', ''); if (k.tone) r.setAttribute('data-tone', 'colour'); } } catch (e) {}
+</script>
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="doc">
-<header class="nav">
-  <div class="nav-in">
+<header class="nav solid">
+  <div class="wrap">
     <a class="brand" href="./"><img src="img/icon.png" alt="">Mono</a>
     <nav class="nav-links" aria-label="Site">
-      <a href="./#features">Features</a>
-      <a href="./#widgets">Widgets</a>
+      <a href="./#idea">The idea</a>
+      <a href="./#colour">Colour</a>
       <a href="./#pricing">Pricing</a>
       <a href="support.html">Support</a>
-      <a href="privacy.html" aria-current="page">Privacy</a>
     </nav>
-    <a class="pill" href="./#get">Get Mono</a>
+    <a class="btn" href="./#get">Get Mono</a>
   </div>
 </header>
 <main>
+<p class="label">Mono</p>
 <h1>Privacy policy</h1>
 <p class="lede">Short version: Mono doesn't collect your data.</p>
 <p class="updated">Effective December 4, 2026</p>
@@ -67,14 +71,10 @@
 </main>
 <footer>
   <div class="wrap">
-    <a class="brand" href="./" style="color:var(--fg)"><img src="img/icon.png" alt="">Mono</a>
-    <span>Made for iPhone. © 2026</span>
-    <nav aria-label="Footer">
-      <a href="./">Home</a>
-      <a href="./#pricing">Pricing</a>
-      <a href="support.html">Support</a>
-      <a href="privacy.html">Privacy policy</a>
-    </nav>
+    <a class="brand" href="./"><img src="img/icon.png" alt="">Mono</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <span class="right">© 2026</span>
   </div>
 </footer>
 </body>
