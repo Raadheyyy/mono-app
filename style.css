@@ -308,3 +308,51 @@ footer a:hover { color: var(--fg); }
 .studio.is-clear .tweaks { opacity: .3; pointer-events: none; }
 .phone-col .screen .clear-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; z-index: 4; pointer-events: none; }
 .studio.is-clear .clear-shot { opacity: 1; }
+
+.swipe-hint { display: none; margin: 14px 0 0; font-size: 13px; color: var(--faint); letter-spacing: .5px; }
+
+/* ---------- Phones: swipe sideways instead of scrolling forever ---------- */
+@media (max-width: 760px) {
+  section { padding: 60px 0; }
+  .lead { margin-bottom: 0; }
+
+  /* Hero: a smaller phone. */
+  .hero-visual { height: 470px; }
+  .hero-visual .phone { width: 220px; }
+  .float.a { width: 96px; } .float.b { width: 170px; }
+
+  /* Shared swipe row: cards snap, the next one peeks in. */
+  .features, .steps {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 36px -20px 0; padding: 0 20px 8px; scroll-padding: 0 20px; scrollbar-width: none;
+  }
+  .features::-webkit-scrollbar, .steps::-webkit-scrollbar { display: none; }
+
+  .feature, .feature.wide { flex: 0 0 82%; scroll-snap-align: start; min-height: 300px; padding: 22px; }
+  .feature h3 { font-size: 22px; }
+  .feature p { font-size: 15px; }
+  .feature .art { min-height: 96px; margin-bottom: 14px; }
+
+  .walk { margin-top: 0; }
+  .step { flex: 0 0 82%; scroll-snap-align: start; padding: 22px 18px 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); justify-content: flex-start; }
+  .step h3 { font-size: 26px; }
+  .step p { font-size: 15px; }
+  .step .shot { margin-top: 20px; }
+  .step .shot .phone { width: 190px; }
+
+  .swipe-hint { display: block; }
+
+  /* Widget studio: phone first, compact controls. */
+  .studio { gap: 28px; margin-top: 36px; }
+  .studio .phone-col .phone { width: 240px; }
+  .controls h3 { margin: 20px 0 10px; font-size: 13px; }
+  .chip { padding: 8px 13px; font-size: 14px; }
+
+  /* Tick showcase. */
+  .tick { gap: 28px; }
+  .tick-phone .phone { width: 230px; }
+  .tick .lede { font-size: 17px; margin-bottom: 0; }
+  .tick-points { display: none; }
+
+  .gallery { padding-top: 32px; padding-bottom: 16px; }
+}
