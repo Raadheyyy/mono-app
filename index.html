@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://raadheyyy.github.io/mono-app/img/icon.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -127,6 +127,9 @@
     <p class="lead">Here's the whole app, start to finish.</p>
 
     <div class="walk">
+      <div class="walk-bars" role="tablist" aria-label="Steps">
+        <button aria-label="Step 1"><span><i></i></span></button><button aria-label="Step 2"><span><i></i></span></button><button aria-label="Step 3"><span><i></i></span></button><button aria-label="Step 4"><span><i></i></span></button><button aria-label="Step 5"><span><i></i></span></button><button aria-label="Step 6"><span><i></i></span></button>
+      </div>
       <ol class="steps">
         <li class="step on" data-shot="0">
           <span class="n">01</span>
@@ -165,8 +168,7 @@
           <div class="shot"><div class="phone"><div class="island"></div><div class="screen"><img src="img/profile.jpg" alt="Profile with a 10-day perfect streak." loading="lazy"></div></div></div>
         </li>
       </ol>
-      <p class="swipe-hint" aria-hidden="true">Swipe through all six steps &rarr;</p>
-      <div class="walk-phone" aria-hidden="true">
+      <div class="walk-phone">
         <div class="phone"><div class="island"></div><div class="screen">
           <img class="on" src="img/home.jpg" alt="">
           <img src="img/tour1.jpg" alt="">
@@ -408,15 +410,48 @@
   // Walkthrough: the phone shows whichever step is in the middle of the screen.
   const steps = [...document.querySelectorAll('.step')];
   const shots = [...document.querySelectorAll('.walk-phone .screen img')];
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const n = +e.target.dataset.shot;
-      steps.forEach(s => s.classList.toggle('on', s === e.target));
-      shots.forEach((img, i) => img.classList.toggle('on', i === n));
+  const narrow = matchMedia('(max-width: 900px)');
+  const walk = document.querySelector('.walk');
+  const bars = [...document.querySelectorAll('.walk-bars button')];
+  let cur = 0;
+  function show(n) {
+    cur = (n + steps.length) % steps.length;
+    steps.forEach((s, i) => s.classList.toggle('on', i === cur));
+    shots.forEach((img, i) => img.classList.toggle('on', i === cur));
+    bars.forEach((b, i) => {
+      b.classList.remove('on'); b.classList.toggle('done', i < cur);
+      b.setAttribute('aria-selected', i === cur);
     });
+    void walk.offsetWidth; // restart the fill animation
+    bars[cur].classList.add('on');
+  }
+  // Wide screens: the step in the middle of the viewport picks the screenshot.
+  const spy = new IntersectionObserver(entries => {
+    if (narrow.matches) return;
+    entries.forEach(e => { if (e.isIntersecting) show(+e.target.dataset.shot); });
   }, { rootMargin: '-45% 0px -45% 0px' });
   steps.forEach(s => spy.observe(s));
+  // Narrow screens: it plays on its own; tap a bar, tap a side of the phone, or swipe.
+  bars.forEach((b, i) => {
+    b.addEventListener('click', () => show(i));
+    b.querySelector('i').addEventListener('animationend', () => { if (narrow.matches) show(cur + 1); });
+  });
+  const phone = document.querySelector('.walk-phone');
+  let x0 = null;
+  phone.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  phone.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+  });
+  phone.addEventListener('click', e => {
+    if (!narrow.matches) return;
+    const r = phone.getBoundingClientRect();
+    show(cur + (e.clientX < r.left + r.width / 3 ? -1 : 1));
+  });
+  // Only play while it's on screen.
+  new IntersectionObserver(([e]) => walk.classList.toggle('paused', !e.isIntersecting), { threshold: .4 }).observe(walk);
+  show(0);
 
   // Widget studio.
   const home = document.getElementById('home'), grid = document.getElementById('homeGrid');

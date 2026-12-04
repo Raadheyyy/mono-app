@@ -154,13 +154,29 @@ h2 em, h1 em { color: inherit; font-weight: 400; }
 .walk-phone .phone { width: 304px; }
 .walk-phone .screen img { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease, transform .6s ease; transform: scale(1.02); }
 .walk-phone .screen img.on { opacity: 1; transform: none; }
+.walk-bars { display: none; }
+/* Phones and tablets: one phone that plays through the steps, story style. */
 @media (max-width: 900px) {
-  .walk { grid-template-columns: 1fr; gap: 0; }
-  .walk-phone { display: none; }
-  .step { min-height: 0; opacity: 1; padding: 40px 0; align-items: center; text-align: center; }
-  .step p { margin-left: auto; margin-right: auto; }
-  .step .shot { display: block; margin-top: 32px; }
-  .step .shot .phone { width: 260px; }
+  .walk { display: flex; flex-direction: column; align-items: center; gap: 0; margin-top: 36px; }
+  .walk-bars { display: flex; gap: 6px; width: min(290px, 74vw); margin-bottom: 18px; order: 1; }
+  .walk-bars button { flex: 1; appearance: none; border: 0; background: none; padding: 10px 0; cursor: pointer; }
+  .walk-bars span { display: block; height: 3px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .walk-bars i { display: block; height: 100%; width: 0; background: #fff; border-radius: 3px; }
+  .walk-bars .done i { width: 100%; }
+  .walk-bars .on i { animation: walkfill 5s linear forwards; }
+  .walk.paused .walk-bars .on i { animation-play-state: paused; }
+  .walk-phone { position: relative; top: auto; height: auto; display: block; order: 2; touch-action: pan-y; cursor: pointer; }
+  .walk-phone .phone { width: min(290px, 74vw); }
+  .steps { order: 0; display: grid; width: min(380px, 100%); margin-bottom: 26px; text-align: center; }
+  .step { grid-area: 1 / 1; min-height: 0; padding: 0; opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; align-items: center; }
+  .step.on { opacity: 1; transform: none; pointer-events: auto; }
+  .step .n { font-size: 12px; }
+  .step h3 { font-size: 28px; margin-top: 6px; }
+  .step p { font-size: 15px; max-width: 34ch; margin: 8px auto 0; }
+  .walk .swipe-hint { display: none !important; }
+}
+@keyframes walkfill { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .walk-bars .on i { animation: none; width: 100%; } }
 }
 
 /* ---------- Home Screen studio ---------- */
@@ -322,23 +338,17 @@ footer a:hover { color: var(--fg); }
   .float.a { width: 96px; } .float.b { width: 170px; }
 
   /* Shared swipe row: cards snap, the next one peeks in. */
-  .features, .steps {
+  .features {
     display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
     margin: 36px -20px 0; padding: 0 20px 8px; scroll-padding: 0 20px; scrollbar-width: none;
   }
-  .features::-webkit-scrollbar, .steps::-webkit-scrollbar { display: none; }
+  .features::-webkit-scrollbar { display: none; }
 
   .feature, .feature.wide { flex: 0 0 82%; scroll-snap-align: start; min-height: 300px; padding: 22px; }
   .feature h3 { font-size: 22px; }
   .feature p { font-size: 15px; }
   .feature .art { min-height: 96px; margin-bottom: 14px; }
 
-  .walk { margin-top: 0; }
-  .step { flex: 0 0 82%; scroll-snap-align: start; padding: 22px 18px 24px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); justify-content: flex-start; }
-  .step h3 { font-size: 26px; }
-  .step p { font-size: 15px; }
-  .step .shot { margin-top: 20px; }
-  .step .shot .phone { width: 190px; }
 
   .swipe-hint { display: block; }
 
