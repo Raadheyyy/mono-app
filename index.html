@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://raadheyyy.github.io/mono-app/img/icon.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -233,6 +233,50 @@
         </div></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- OLED -->
+<section id="oled" class="oled">
+  <div class="wrap center">
+    <p class="eyebrow">OLED</p>
+    <h2>True black.<br><em>Pixels off.</em></h2>
+    <p class="lead">On an OLED iPhone a black pixel is a pixel that's switched off. Mono's black theme is pure #000, so the widget's edges disappear and only your grid lights up.</p>
+    <div class="chips oled-switch" role="group" aria-label="Screen type">
+      <button class="chip" data-screen="oled" aria-pressed="true">OLED</button>
+      <button class="chip" data-screen="lcd" aria-pressed="false">Backlit LCD</button>
+    </div>
+  </div>
+  <div class="oled-stage" aria-label="Mono widgets in the black theme on a black screen">
+    <picture><source srcset="img/widgets/medium-black.avif" type="image/avif"><img class="ow ow-m" src="img/widgets/medium-black.png" alt="Medium Mono widget in black with two habits." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="img/widgets/large-black.avif" type="image/avif"><img class="ow ow-l" src="img/widgets/large-black.png" alt="Large Mono widget in black with four habits." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="img/widgets/small-black.avif" type="image/avif"><img class="ow ow-s" src="img/widgets/small-black.png" alt="Small Mono widget in black with a 24-day streak." loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="wrap">
+    <div class="oled-facts">
+      <div><b>#000000</b><span>Pure black, not dark grey. The app, widgets and icon all match.</span></div>
+      <div><b>Off</b><span>Black pixels draw no power on OLED, so a black Home Screen is kinder to your battery.</span></div>
+      <div><b>Free</b><span>The black theme and the white one are free, forever.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- iPhone Duo -->
+<section id="duo" class="duo">
+  <div class="wrap">
+    <p class="eyebrow">iPhone Duo</p>
+    <h2>Fold it. Open it.<br><em>Mono keeps up.</em></h2>
+    <p class="lead">Fully optimised for iPhone Duo. Every screen has a layout for the folded phone and one for the big screen, and Mono moves between them without missing a beat.</p>
+    <div class="duo-stage">
+      <figure class="duo-dev closed"><div class="duo-screen"><img src="img/duo-closed.jpg" alt="Mono's Today screen on a folded iPhone Duo, with the tab bar in the side strip." loading="lazy" decoding="async"></div><figcaption>Folded</figcaption></figure>
+      <figure class="duo-dev open"><div class="duo-screen"><img src="img/duo-open.jpg" alt="Mono's Today screen on an open iPhone Duo, with habits in two columns." loading="lazy" decoding="async"></div><figcaption>Open</figcaption></figure>
+    </div>
+    <ul class="duo-points">
+      <li><b>Room to spread out</b>Open it and Today lays your habits out in columns.</li>
+      <li><b>Controls where your thumb is</b>The tab bar stands in the side strip by the clock, as Apple's iPhone Duo guidelines ask.</li>
+      <li><b>Never loses your place</b>Fold or unfold mid-tick. Nothing reloads, nothing resets.</li>
+      <li><b>Every screen, not just one</b>Widgets, Profile, Settings and Mono Pro all have their own wide layouts.</li>
+    </ul>
   </div>
 </section>
 
@@ -495,6 +539,13 @@
   }, { rootMargin: '600px 0px' });
   warm.observe(home);
 })();
+// OLED: compare with a backlit screen.
+(() => { const sec = document.getElementById('oled'); if (!sec) return;
+  sec.querySelector('.oled-switch').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    sec.classList.toggle('lcd', b.dataset.screen === 'lcd');
+    sec.querySelectorAll('.oled-switch .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  }); })();
 // Tick video: loads when it's near, plays only while it's on screen.
 (() => { const v = document.querySelector('#tick video'); if (!v) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

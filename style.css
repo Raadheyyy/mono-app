@@ -397,3 +397,55 @@ footer a:hover { color: var(--fg); }
 }
 
 picture { display: contents; }
+
+/* ---------- OLED ---------- */
+.oled { background: #000; transition: background .6s ease; }
+.oled.lcd { background: #17181a; }
+.oled-switch { justify-content: center; margin-top: 28px; }
+.oled-stage { position: relative; height: 560px; max-width: 980px; margin: 40px auto 0; }
+.oled-stage .ow { position: absolute; border-radius: 26px; transition: filter .6s ease, box-shadow .6s ease; }
+.ow-l { width: 380px; left: 50%; top: 0; transform: translateX(-50%); z-index: 2; }
+.ow-m { width: 400px; left: 0; top: 70px; opacity: .9; }
+.ow-s { width: 200px; right: 30px; top: 250px; opacity: .9; }
+/* A backlit LCD can't show black: the "black" glows grey, and the widget's edges show. */
+.oled.lcd .ow { filter: brightness(1.0) contrast(.82); box-shadow: 0 0 0 1px rgba(255,255,255,.07); }
+.oled.lcd .ow { background: #1d1e20; }
+.oled-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; border-top: 1px solid #161616; padding-top: 36px; }
+.oled-facts b { display: block; font-size: 34px; letter-spacing: -1px; font-weight: 600; }
+.oled-facts span { display: block; color: var(--muted); font-size: 15px; margin-top: 6px; max-width: 30ch; }
+
+/* ---------- iPhone Duo ---------- */
+.duo-stage { display: flex; align-items: flex-end; justify-content: center; gap: 48px; margin-top: 56px; }
+.duo-dev { margin: 0; text-align: center; }
+.duo-dev figcaption { margin-top: 16px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.duo-screen { border-radius: 34px; padding: 8px; background: linear-gradient(145deg, #3a3a3a, #111 40%, #2a2a2a); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 80px -30px rgba(0,0,0,.8); }
+.duo-screen img { display: block; width: 100%; border-radius: 27px; }
+.duo-dev.closed { width: 250px; }
+.duo-dev.open { width: 520px; }
+.duo-dev.open .duo-screen { position: relative; }
+.duo-dev.open .duo-screen::after { content: ""; position: absolute; top: 8px; bottom: 8px; left: 50%; width: 1px; background: linear-gradient(transparent, rgba(255,255,255,.08) 20%, rgba(255,255,255,.08) 80%, transparent); }
+.duo-points { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.duo-points li { color: var(--muted); font-size: 15px; }
+.duo-points b { display: block; color: var(--fg); font-size: 17px; margin-bottom: 6px; }
+
+@media (max-width: 900px) {
+  .oled-stage { height: 440px; max-width: 520px; }
+  .ow-l { width: 280px; }
+  .ow-m { width: 250px; top: 40px; left: -10px; }
+  .ow-s { width: 140px; right: -6px; top: 230px; }
+  .oled-facts { grid-template-columns: 1fr; gap: 18px; margin-top: 36px; padding-top: 28px; }
+  .oled-facts b { font-size: 26px; }
+  .duo-stage { flex-direction: column; align-items: center; gap: 28px; margin-top: 36px; }
+  .duo-dev.open { width: min(520px, 100%); order: -1; }
+  .duo-dev.closed { width: min(220px, 60%); }
+  .duo-points { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+}
+@media (max-width: 600px) {
+  /* Phones: stack them, large on top, medium and small side by side. */
+  .oled-stage { height: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; padding: 0 20px; margin-top: 32px; }
+  .oled-stage .ow { position: static; transform: none; opacity: 1; border-radius: 20px; }
+  .ow-l { order: 0; width: 100%; max-width: 360px; }
+  .ow-m { order: 1; width: calc(64% - 7px); max-width: 240px; border-radius: 14px; }
+  .ow-s { order: 2; width: calc(30% - 7px); max-width: 112px; border-radius: 14px; }
+  .duo-points { grid-template-columns: 1fr; }
+}
