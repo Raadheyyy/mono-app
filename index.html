@@ -17,20 +17,24 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
   if (k) { var r = document.documentElement; r.style.setProperty('--bg', k.bg); r.style.setProperty('--fg', k.fg);
     if (k.light) r.setAttribute('data-light', ''); if (k.tone) r.setAttribute('data-tone', 'colour'); } } catch (e) {}
 </script>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="preload" as="image" href="img/screens/today-black.jpg">
 </head>
 <body>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="./"><img src="img/icon.png" alt="">Mono</a>
-    <nav class="nav-links" aria-label="Site">
+    <nav class="nav-links" id="nav-links" aria-label="Site">
       <a href="#idea">The idea</a>
       <a href="#colour">Colour</a>
+      <a href="#widgets">Widgets</a>
+      <a href="#duo">iPhone Duo</a>
       <a href="#pricing">Pricing</a>
       <a href="support.html">Support</a>
     </nav>
     <a class="btn" href="#get">Get Mono</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="nav-links" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
@@ -48,21 +52,10 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
         <a class="link" href="#idea">See how it works →</a>
       </div>
     </div>
-    <div class="phone reveal d2" aria-label="Mono's Today screen. Tap the circles to check off a habit.">
-      <div class="screen">
-        <div class="island"></div>
-        <div class="app">
-          <div class="sb"><span>9:41</span><i></i></div>
-          <div class="top"><span class="chip">◆ 140</span><span class="chip">♥ 3</span><span class="chip pro">Pro</span></div>
-          <div class="eyebrow">THURSDAY, 4 DECEMBER</div>
-          <div class="title">Today</div>
-          <div class="sub" data-count>1 of 3 done</div>
-          <div class="week" data-week></div>
-          <div class="card"><div class="head"><span class="glyph">📖</span><div><div class="name">Read 20 pages</div><div class="streak">41 day streak</div></div><button class="tick on" aria-label="Read 20 pages" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div><div class="grid" data-grid="88" data-fill=".8"></div></div>
-          <div class="card"><div class="head"><span class="glyph">🏃</span><div><div class="name">Morning run</div><div class="streak">12 day streak</div></div><button class="tick" aria-label="Morning run" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div><div class="grid" data-grid="88" data-fill=".55"></div></div>
-          <div class="card"><div class="head"><span class="glyph">🧘</span><div><div class="name">Meditate</div><div class="streak">6 day streak</div></div><button class="tick" aria-label="Meditate" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div><div class="grid" data-grid="88" data-fill=".4"></div></div>
-          <div class="tabs"><div class="bar"><i></i><i></i><i></i><i></i></div><div class="add">+</div></div>
-        </div>
+    <div class="phone reveal d2">
+      <div class="screen" data-screens>
+        <img class="on" src="img/screens/today-black.jpg" data-colour="black" alt="Mono's Today screen: three habits, each with a streak and a grid of past days" width="660" height="1435">
+        <span class="island"></span>
       </div>
     </div>
   </div>
@@ -74,6 +67,7 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
     <div class="phone reveal">
       <div class="screen">
         <video data-src="img/tick.mp4" poster="img/tick-poster.jpg" muted loop playsinline preload="none" aria-label="Checking off a habit in Mono"></video>
+        <span class="island"></span>
       </div>
     </div>
     <div class="text">
@@ -102,27 +96,9 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
       </div>
       <div class="art" aria-hidden="true">
         <div class="phone">
-          <div class="screen">
-            <div class="island"></div>
-            <div class="app">
-              <div class="sb"><span>9:41</span><i></i></div>
-              <div class="top"><span class="chip">◆ 140</span><span class="chip">♥ 3</span><span class="chip pro">Pro</span></div>
-              <div class="eyebrow">THURSDAY, 4 DECEMBER</div>
-              <div class="title">Today</div>
-              <div class="sub">2 of 3 done</div>
-              <div class="week" data-week></div>
-              <div class="card"><div class="head"><span class="glyph">📖</span><div><div class="name">Read 20 pages</div><div class="streak">41 day streak</div></div><span class="tick on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="grid" data-grid="88" data-fill=".8"></div></div>
-              <div class="card"><div class="head"><span class="glyph">🏃</span><div><div class="name">Morning run</div><div class="streak">12 day streak</div></div><span class="tick on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div><div class="grid" data-grid="88" data-fill=".55"></div></div>
-              <div class="tabs"><div class="bar"><i></i><i></i><i></i><i></i></div><div class="add">+</div></div>
-            </div>
-          </div>
+          <div class="screen" data-screens><span class="island"></span></div>
         </div>
-        <div class="widget">
-          <div class="w-top">Today <span>2 of 3</span></div>
-          <div class="row"><div><b>Read</b><small>41 days</small></div><div class="grid" data-grid="52" data-fill=".8"></div><span class="tick on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-          <div class="row"><div><b>Run</b><small>12 days</small></div><div class="grid" data-grid="52" data-fill=".55"></div><span class="tick on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
-          <div class="row"><div><b>Meditate</b><small>6 days</small></div><div class="grid" data-grid="52" data-fill=".4"></div><span class="tick"></span></div>
-        </div>
+        <div class="widget" data-widgets></div>
       </div>
     </div>
     <div class="progress" aria-hidden="true"></div>
@@ -136,9 +112,9 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
     <h2 class="reveal d1">Made for the <em>dark.</em></h2>
     <p class="lede reveal d2">On an OLED screen, black pixels are switched off. Mono's black is real black, so its widgets sit on your Home Screen like they were printed there.</p>
     <div class="oled-art">
-      <picture class="reveal"><source srcset="img/widgets/large-black.avif" type="image/avif"><img class="l" src="img/widgets/large-black.png" alt="Large Mono widget in black" loading="lazy" decoding="async"></picture>
-      <picture class="reveal d1"><source srcset="img/widgets/medium-black.avif" type="image/avif"><img class="m" src="img/widgets/medium-black.png" alt="Medium Mono widget in black" loading="lazy" decoding="async"></picture>
-      <picture class="reveal d2"><source srcset="img/widgets/small-black.avif" type="image/avif"><img class="s" src="img/widgets/small-black.png" alt="Small Mono widget in black" loading="lazy" decoding="async"></picture>
+      <picture class="reveal"><source srcset="img/widgets/large-black.avif" type="image/avif"><img class="l" src="img/widgets/large-black.png" width="857" height="900" alt="Large Mono widget in black" loading="lazy" decoding="async"></picture>
+      <picture class="reveal d1"><source srcset="img/widgets/medium-black.avif" type="image/avif"><img class="m" src="img/widgets/medium-black.png" width="900" height="420" alt="Medium Mono widget in black" loading="lazy" decoding="async"></picture>
+      <picture class="reveal d2"><source srcset="img/widgets/small-black.avif" type="image/avif"><img class="s" src="img/widgets/small-black.png" width="510" height="510" alt="Small Mono widget in black" loading="lazy" decoding="async"></picture>
     </div>
     <div class="facts">
       <div class="reveal"><b>#000000</b><span>Pure black backgrounds, not dark grey.</span></div>
@@ -149,14 +125,14 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
 </section>
 
 <!-- 5 · iPhone Duo -->
-<section class="duo">
+<section class="duo" id="duo">
   <div class="wrap center">
     <p class="label reveal">iPhone Duo</p>
     <h2 class="reveal d1">Folded or open. <em>Fully at home.</em></h2>
-    <p class="lede reveal d2">Mono is fully optimised for iPhone Duo. Open it and the layout widens, with the tabs moving to the side. Fold it and you carry on exactly where you were.</p>
+    <p class="lede reveal d2">Mono is fully optimised for iPhone Duo. Folded, it fits the outer screen. Open, your habits spread into two columns. Unfold mid-tap and nothing resets.</p>
     <div class="duo-art">
-      <figure class="duo-dev closed reveal"><div class="frame"><img src="img/duo-closed.jpg" alt="Mono on iPhone Duo, folded" loading="lazy" decoding="async" width="756" height="1100"></div><figcaption>Folded</figcaption></figure>
-      <figure class="duo-dev open reveal d1"><div class="frame"><img src="img/duo-open.jpg" alt="Mono on iPhone Duo, open" loading="lazy" decoding="async" width="1400" height="985"></div><figcaption>Open</figcaption></figure>
+      <figure class="duo-dev closed reveal"><div class="dev"><img src="img/duo-closed.jpg" alt="Mono on iPhone Duo, folded" loading="lazy" decoding="async" width="700" height="1018"></div><figcaption>Folded</figcaption></figure>
+      <figure class="duo-dev open reveal d1"><div class="dev"><img src="img/duo-open.jpg" alt="Mono on iPhone Duo, open, with habits in two columns" loading="lazy" decoding="async" width="1400" height="985"><i class="hinge"></i></div><figcaption>Open</figcaption></figure>
     </div>
   </div>
 </section>
@@ -181,6 +157,7 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
       </div>
       <div class="plan reveal d1">
         <h3>Mono <em>Pro</em></h3>
+        <div class="price">$14.99 <small>a year, after a 7-day free trial</small></div>
         <ul>
           <li>Unlimited habits</li>
           <li>The large widget</li>
@@ -214,45 +191,19 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
 <footer>
   <div class="wrap">
     <a class="brand" href="./"><img src="img/icon.png" alt="">Mono</a>
+    <a href="#pricing">Pricing</a>
     <a href="support.html">Support</a>
     <a href="privacy.html">Privacy</a>
+    <a href="#get">Join the beta</a>
     <span class="right">© 2026</span>
   </div>
 </footer>
 
+<script src="site.js?v=19"></script>
 <script>
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- Drawn screens ---------- */
-  // Stable pseudo-random so every load looks the same.
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  document.querySelectorAll('[data-grid]').forEach(g => {
-    const n = +g.dataset.grid, fill = +g.dataset.fill; let html = '';
-    for (let i = 0; i < n; i++) {
-      const late = i / n;                                  // newer days are fuller
-      const on = rnd() < fill * (0.55 + late * 0.7);
-      html += `<i style="opacity:${on ? 1 : (rnd() < .5 ? .1 : .16)}"></i>`;
-    }
-    g.innerHTML = html;
-  });
-  document.querySelectorAll('[data-week]').forEach(w => {
-    const d = ['S','M','T','W','T','F','S'], n = [29,30,1,2,3,4,5];
-    w.innerHTML = d.map((x, i) => `<div><span>${x}</span><b class="${i < 4 ? 'done' : ''}${i === 4 ? ' today' : ''}">${n[i]}</b></div>`).join('');
-  });
-
-  // The hero's ticks work.
-  const count = document.querySelector('[data-count]');
-  const hero = document.querySelector('.hero');
-  hero.querySelectorAll('button.tick').forEach(b => b.addEventListener('click', () => {
-    const on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on);
-    const grid = b.closest('.card').querySelector('.grid i:last-child');
-    if (grid) grid.style.opacity = on ? 1 : .1;
-    const done = hero.querySelectorAll('button.tick.on').length;
-    count.textContent = `${done} of 3 done`;
-    const today = hero.querySelector('.week b.today'); if (today) today.classList.toggle('done', done === 3);
-  }));
 
   /* ---------- Reveal ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -265,16 +216,16 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
   }, { threshold: .25 }).observe(v);
 
   /* ---------- Colour ---------- */
-  // The app's swatches: Black and White, then the six from the Pro screen.
+  // The app's own swatches: Black and White, then the six from the Pro screen.
   const COLOURS = [
-    { name: 'Black',         bg: '#000000', fg: '#FFFFFF' },
-    { name: 'White',         bg: '#FFFFFF', fg: '#000000', light: true },
-    { name: 'Electric Blue', bg: '#0038FF', fg: '#FFFFFF', tone: true },
-    { name: 'Volt',          bg: '#D4FF00', fg: '#000000', light: true, tone: true },
-    { name: 'Hot Pink',      bg: '#FF1F8F', fg: '#FFFFFF', tone: true },
-    { name: 'Forest',        bg: '#1F4D35', fg: '#FFFFFF', tone: true },
-    { name: 'Rose',          bg: '#F3B4C2', fg: '#000000', light: true, tone: true },
-    { name: 'Ultraviolet',   bg: '#6A00FF', fg: '#FFFFFF', tone: true },
+    { id: 'black',  name: 'Black',         bg: '#000000', fg: '#FFFFFF' },
+    { id: 'white',  name: 'White',         bg: '#FFFFFF', fg: '#000000', light: true },
+    { id: 'blue',   name: 'Electric Blue', bg: '#0038FF', fg: '#FFFFFF', tone: true },
+    { id: 'lime',   name: 'Volt',          bg: '#D4FF00', fg: '#000000', light: true, tone: true },
+    { id: 'pink',   name: 'Hot Pink',      bg: '#FF1F8F', fg: '#FFFFFF', tone: true },
+    { id: 'green',  name: 'Forest',        bg: '#1F4D35', fg: '#FFFFFF', tone: true },
+    { id: 'rose',   name: 'Rose',          bg: '#F3B4C2', fg: '#000000', light: true, tone: true },
+    { id: 'violet', name: 'Ultraviolet',   bg: '#6A00FF', fg: '#FFFFFF', tone: true },
   ];
   const CYCLE = COLOURS.slice(2);
   const KEY = 'mono-site-colour';
@@ -285,60 +236,87 @@ try { var k = JSON.parse(localStorage.getItem('mono-site-colour') || 'null');
   const progress = document.querySelector('.progress');
   const section = document.getElementById('colour');
 
+  // Real app screenshots and widget renders, one per colour. Loaded the first time they're needed.
+  document.querySelectorAll('[data-screens]').forEach(s => {
+    const island = s.querySelector('.island');
+    COLOURS.forEach(c => {
+      if (s.querySelector(`[data-colour="${c.id}"]`)) return;
+      const img = new Image(660, 1435); img.alt = ''; img.decoding = 'async';
+      img.dataset.colour = c.id; img.dataset.src = `img/screens/today-${c.id}.jpg`;
+      s.insertBefore(img, island);
+    });
+  });
+  const widget = document.querySelector('[data-widgets]');
+  COLOURS.forEach(c => {
+    const img = new Image(900, 420); img.alt = ''; img.decoding = 'async';
+    img.dataset.colour = c.id; img.dataset.src = `img/widgets/medium-${c.id}.avif`;
+    widget.appendChild(img);
+  });
+  const layers = () => document.querySelectorAll('[data-screens] img, [data-widgets] img');
+  function load(c) { layers().forEach(i => { if (i.dataset.colour === c.id && !i.getAttribute('src')) i.src = i.dataset.src; }); }
+  // Warm the cycle colours once the colour section is near.
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { COLOURS.forEach(load); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(section);
+
   let kept = null;
   try { const k = JSON.parse(localStorage.getItem(KEY) || 'null'); kept = COLOURS.find(c => k && c.bg === k.bg) || null; } catch (e) {}
+  let held = null;   // a colour tapped inside the section holds until you scroll to the next step
   let shown = null;
 
   function apply(c) {
     if (shown === c) return; shown = c;
+    load(c);
     root.style.setProperty('--bg', c.bg); root.style.setProperty('--fg', c.fg);
     root.toggleAttribute('data-light', !!c.light);
     if (c.tone) root.setAttribute('data-tone', 'colour'); else root.removeAttribute('data-tone');
     meta.content = c.bg;
-    swatches.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.bg === c.bg && kept === c));
+    layers().forEach(i => i.classList.toggle('on', i.dataset.colour === c.id));
+    swatches.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === c.id));
     progress.querySelectorAll('i').forEach((i, n) => i.classList.toggle('on', CYCLE[n] === c));
     nameEl.innerHTML = kept === c ? `<b>${c.name}</b> is yours. It stays on every page.` : `<b>${c.name}</b>`;
     reset.hidden = !kept || kept === COLOURS[0];
   }
 
+  function step() {
+    const r = section.getBoundingClientRect(), vh = innerHeight;
+    if (r.top > vh * .5 || r.bottom < vh * .5) return -1;          // section not on screen
+    const p = Math.min(.999, Math.max(0, -r.top / (r.height - vh)));
+    return Math.floor(p * CYCLE.length);
+  }
+
+  // Inside the section, scrolling always walks through the Pro colours, like the paywall.
+  // Anywhere else, the page wears the colour you kept (black until you pick one).
+  function update() {
+    const s = step();
+    if (held && held.step !== s) held = null;
+    if (held) apply(held.c);
+    else if (s >= 0) apply(CYCLE[s]);
+    else apply(kept || COLOURS[0]);
+  }
+
   COLOURS.forEach(c => {
     const b = document.createElement('button');
-    b.type = 'button'; b.style.setProperty('--c', c.bg); b.dataset.bg = c.bg;
+    b.type = 'button'; b.style.setProperty('--c', c.bg); b.dataset.id = c.id;
     b.setAttribute('aria-label', c.name); b.setAttribute('aria-pressed', 'false');
     b.addEventListener('click', () => {
-      kept = c; shown = null;
-      try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+      kept = c; held = { c, step: step() }; shown = null;
+      try { localStorage.setItem(KEY, JSON.stringify({ bg: c.bg, fg: c.fg, light: !!c.light, tone: !!c.tone })); } catch (e) {}
       apply(c);
     });
     swatches.appendChild(b);
   });
   CYCLE.forEach(() => progress.appendChild(document.createElement('i')));
   reset.addEventListener('click', () => {
-    kept = null; shown = null;
+    kept = null; held = null; shown = null;
     try { localStorage.removeItem(KEY); } catch (e) {}
     update();
   });
 
-  // Inside the section, scrolling walks through the Pro colours, like the paywall.
-  // Anywhere else, the page wears the colour you kept (black by default).
-  function update() {
-    const r = section.getBoundingClientRect(), vh = innerHeight;
-    const span = r.height - vh, p = -r.top / span;
-    if (!kept && p > -0.05 && p < 1.02 && r.top < vh * .5 && r.bottom > vh * .5) {
-      const i = Math.min(CYCLE.length - 1, Math.max(0, Math.floor(p * CYCLE.length)));
-      apply(CYCLE[i]);
-    } else apply(kept || COLOURS[0]);
-  }
-
-  /* ---------- Nav ---------- */
-  const nav = document.getElementById('nav');
   let ticking = false;
   addEventListener('scroll', () => {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(() => { ticking = false; nav.classList.toggle('solid', scrollY > 24); update(); });
+    requestAnimationFrame(() => { ticking = false; update(); });
   }, { passive: true });
   addEventListener('resize', update);
-  nav.classList.toggle('solid', scrollY > 24);
   update();
 })();
 </script>
