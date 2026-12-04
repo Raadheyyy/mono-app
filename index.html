@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://raadheyyy.github.io/mono-app/img/icon.png">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -427,7 +427,7 @@
     : `<div class="app"><i></i><span>&nbsp;</span></div>`;
   function render() {
     home.className = 'home wp-' + state.wp;
-    const w = (size, alt) => `<div class="w-${size}"><img class="widget" src="img/widgets/${size}-${state.c}.png" alt="${alt}"></div>`;
+    const w = (size, alt) => `<div class="w-${size}"><img class="widget" src="img/widgets/${size}-${state.c}.png" alt="${alt}"><span class="wlabel" aria-hidden="true">Mono</span></div>`;
     grid.innerHTML = state.l === 'large'
       ? w('large', 'Large Mono widget with four habits') + app('') + app('Mono') + app('') + app('')
       : w('medium', 'Medium Mono widget with two habits') + w('small', 'Small Mono widget with one habit') + app('') + app('Mono') + app('') + app('') + app('') + app('') + app('') + app('');

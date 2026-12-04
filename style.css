@@ -356,3 +356,32 @@ footer a:hover { color: var(--fg); }
 
   .gallery { padding-top: 32px; padding-bottom: 16px; }
 }
+
+/* ---------- Studio Home Screen, drawn to iPhone proportions ----------
+   Every size is a share of the screen's width (cqw), taken from a 402-point iPhone:
+   64 pt icons, 170 pt small widget, 364 pt medium and large, 19 pt side margins.
+   So the scene keeps the same look whatever size the phone frame is drawn at. */
+.phone-col .screen { container-type: inline-size; }
+.phone-col .home { padding: 16cqw 4.7cqw 0; }
+.phone-col .home .time { top: 4.6cqw; left: 10cqw; font-size: 4.3cqw; }
+.phone-col .home .bars { top: 5.6cqw; right: 8cqw; gap: 1.2cqw; transform: scale(var(--bars, 1)); }
+.phone-col .home-grid { grid-template-columns: repeat(4, 15.9cqw); justify-content: space-between; row-gap: 5.2cqw; grid-auto-rows: 20.6cqw; }
+.phone-col .home-grid > div { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; min-width: 0; }
+.phone-col .home-grid .w-small, .phone-col .home-grid .w-medium { grid-row: span 2; }
+.phone-col .home-grid img.widget { border-radius: 5.6cqw; box-shadow: 0 2.5cqw 6cqw -2.5cqw rgba(0,0,0,.45); }
+.phone-col .home-grid .w-small img.widget { width: 100%; aspect-ratio: 1; }
+.phone-col .home-grid .w-medium img.widget { width: 100%; aspect-ratio: 364 / 170; }
+.phone-col .home-grid .w-large img.widget { width: 100%; aspect-ratio: 364 / 382; }
+.phone-col .home-grid .wlabel, .phone-col .app span { font-size: 2.9cqw; line-height: 1.2; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); white-space: nowrap; }
+.phone-col .app { gap: 1.2cqw; }
+.phone-col .app i, .phone-col .app img { width: 15.9cqw; border-radius: 3.7cqw; }
+.phone-col .dock { left: 2.6cqw; right: 2.6cqw; bottom: 2.6cqw; height: 24cqw; border-radius: 9.5cqw; padding: 4cqw 4.7cqw; gap: 0; grid-template-columns: repeat(4, 15.9cqw); justify-content: space-between; }
+.phone-col .dock i { border-radius: 3.7cqw; }
+.phone-col .home .dots { bottom: 30cqw; gap: 1.6cqw; }
+.phone-col .home .dots i { width: 1.6cqw; height: 1.6cqw; }
+.controls > h3:first-child { margin-top: 0; }
+.tweaks > h3:first-child { margin-top: 28px; }
+@media (max-width: 760px) {
+  .studio .phone-col .phone { width: min(280px, 76vw); }
+  .tweaks > h3:first-child { margin-top: 20px; }
+}
